@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>RZX STORE | Auto React Massal Telegram</title>
+    <!-- Tailwind CSS + Font Awesome + Google Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+        .glass {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-grad {
+            background: linear-gradient(90deg, #ff416c, #ff4b2b);
+            transition: all 0.3s ease;
+        }
+        .btn-grad:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #1e1a3a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #ff416c; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-white min-h-screen">
+
+    <div class="container mx-auto px-4 py-6 max-w-7xl">
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <div class="text-center md:text-left">
+                <h1 class="text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 bg-clip-text text-transparent animate-pulse">
+                    RZX STORE
+                </h1>
+                <p class="text-gray-300 text-lg mt-2"><i class="fas fa-bolt text-yellow-400"></i> Auto Reaction Massal Telegram | Tanpa Batas <i class="fas fa-fire text-orange-500"></i></p>
+            </div>
+            <div class="glass rounded-2xl px-6 py-3 flex items-center gap-2">
+                <i class="fas fa-robot text-purple-400 text-xl"></i>
+                <span class="font-mono text-purple-300 font-semibold" id="accountCount">Akun tersedia: 0</span>
+            </div>
+        </div>
+
+        <!-- Grid Utama -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Panel Kontrol -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="glass rounded-2xl p-6">
+                    <h2 class="text-2xl font-bold mb-5 flex items-center gap-2"><i class="fas fa-gamepad text-pink-500"></i> 🎯 Kontrol Reaksi</h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-gray-300 mb-2 font-medium">🔗 Link Chat / Chat ID</label>
+                            <input type="text" id="chatInput" placeholder="Contoh: https://t.me/dukcapil/123 atau -1001234567890" class="w-full bg-black/40 border border-purple-500/40 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-pink-500 transition">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-300 mb-2 font-medium">🆔 Message ID</label>
+                                <input type="number" id="msgIdInput" placeholder="ID pesan" class="w-full bg-black/40 border border-purple-500/40 rounded-xl px-4 py-3">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-2 font-medium">😍 Emoji</label>
+                                <select id="emojiSelect" class="w-full bg-black/40 border border-purple-500/40 rounded-xl px-4 py-3">
+                                    <option value="❤️">❤️ Hati</option>
+                                    <option value="🔥">🔥 Api</option>
+                                    <option value="🚀">🚀 Roket</option>
+                                    <option value="🎉">🎉 Pesta</option>
+                                    <option value="👍">👍 Jempol Atas</option>
+                                    <option value="👎">👎 Jempol Bawah</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-gray-300 mb-2 font-medium">🎯 Target Total Reaksi</label>
+                            <input type="number" id="totalTarget" value="50" class="w-full bg-black/40 border border-purple-500/40 rounded-xl px-4 py-3">
+                            <p class="text-xs text-gray-400 mt-1"><i class="fas fa-info-circle"></i> Maks ~100 reaksi per akun. Jika punya banyak akun, reaksi bisa sampai ribuan.</p>
+                        </div>
+                        <button id="startBtn" class="btn-grad w-full text-white font-bold py-3 rounded-xl shadow-xl flex items-center justify-center gap-2 text-lg">
+                            <i class="fas fa-rocket"></i> MULAI REAKSI MASSAL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Progres & Log -->
+                <div class="glass rounded-2xl p-6">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i class="fas fa-chart-line text-green-400"></i> 📊 Progres Real-Time</h2>
+                    <div class="mb-5">
+                        <div class="bg-gray-700 rounded-full h-4 overflow-hidden">
+                            <div id="progressBar" class="bg-gradient-to-r from-purple-500 to-pink-500 h-full w-0 transition-all duration-300"></div>
+                        </div>
+                        <div class="flex justify-between mt-2 text-sm text-gray-300">
+                            <span id="progressCount">0</span>
+                            <span id="totalTargetDisplay">0</span>
+                        </div>
+                    </div>
+                    <div class="h-64 overflow-y-auto bg-black/30 rounded-xl p-3 font-mono text-sm space-y-1" id="logContainer">
+                        <div class="text-gray-400 text-center">Belum ada aktivitas. Isi form dan klik mulai.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Kanan: Statistik & Panduan -->
+            <div class="space-y-6">
+                <div class="glass rounded-2xl p-6">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center gap-2"><i class="fas fa-chart-pie text-blue-400"></i> 📈 Statistik</h2>
+                    <canvas id="reactionChart" height="200" class="w-full"></canvas>
+                    <div class="grid grid-cols-2 gap-3 mt-4">
+                        <div class="bg-purple-500/20 rounded-xl p-3 text-center">
+                            <p class="text-xs text-gray-400">✅ Sukses</p>
+                            <p id="successCount" class="text-2xl font-bold text-green-400">0</p>
+                        </div>
+                        <div class="bg-purple-500/20 rounded-xl p-3 text-center">
+                            <p class="text-xs text-gray-400">❌ Gagal</p>
+                            <p id="failCount" class="text-2xl font-bold text-red-400">0</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl p-6">
+                    <h2 class="text-xl font-bold mb-3 flex items-center gap-2"><i class="fas fa-book-open"></i> 📘 Panduan Kilat</h2>
+                    <ul class="space-y-2 text-gray-300 text-sm">
+                        <li>1️⃣ <strong>Chat Link / ID</strong> – dari Telegram: <code class="bg-black/50 px-1 rounded">t.me/nama/123</code> atau <code>-1001234567890</code></li>
+                        <li>2️⃣ <strong>Message ID</strong> – angka setelah "/" di link, atau klik kanan copy link.</li>
+                        <li>3️⃣ Pilih emoji & target total reaksi.</li>
+                        <li>4️⃣ Pastikan backend RZX STORE jalan di <code>http://localhost:5000</code> (ganti IP jika perlu).</li>
+                        <li class="text-yellow-300 text-xs"><i class="fas fa-shield-alt"></i> Gunakan akun sendiri & tanggung jawab pribadi. Hindari spam berlebihan.</li>
+                    </ul>
+                    <div class="mt-4 p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-xs text-red-300">
+                        <i class="fas fa-exclamation-triangle"></i> Web hanya frontend. Backend Python WAJIB dijalankan!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- Konfigurasi ----------
+        const BACKEND_URL = "http://localhost:5000"; // ganti jika backend di server lain
+        let eventSource = null;
+        let chart = null;
+
+        // Elemen DOM
+        const chatInput = document.getElementById('chatInput');
+        const msgIdInput = document.getElementById('msgIdInput');
+        const emojiSelect = document.getElementById('emojiSelect');
+        const totalTargetInput = document.getElementById('totalTarget');
+        const startBtn = document.getElementById('startBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressCountSpan = document.getElementById('progressCount');
+        const totalTargetDisplay = document.getElementById('totalTargetDisplay');
+        const logContainer = document.getElementById('logContainer');
+        const successCountSpan = document.getElementById('successCount');
+        const failCountSpan = document.getElementById('failCount');
+        const accountCountSpan = document.getElementById('accountCount');
+
+        let currentTotal = 0;
+        let success = 0;
+        let fail = 0;
+
+        // Cek jumlah akun dari backend
+        async function fetchAccounts() {
+            try {
+                const res = await fetch(`${BACKEND_URL}/api/accounts`);
+                const data = await res.json();
+                if (data.accounts) {
+                    accountCountSpan.innerText = `Akun tersedia: ${data.accounts.length}`;
+                } else {
+                    accountCountSpan.innerText = `Akun tersedia: 0`;
+                }
+            } catch (err) {
+                console.error("Gagal ambil akun:", err);
+                accountCountSpan.innerText = `Backend offline?`;
+            }
+        }
+
+        // Inisialisasi chart
+        function initChart() {
+            const ctx = document.getElementById('reactionChart').getContext('2d');
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Reaksi Berhasil (kumulatif)',
+                        data: [],
+                        borderColor: '#ff416c',
+                        backgroundColor: 'rgba(255,65,108,0.1)',
+                        tension: 0.2,
+                        fill: true,
+                        pointRadius: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { labels: { color: 'white' } } },
+                    scales: { y: { grid: { color: '#444' }, ticks: { color: '#ccc' } }, x: { ticks: { color: '#ccc' } } }
+                }
+            });
+        }
+
+        function updateChart(step, cumulativeSuccess) {
+            if (!chart) return;
+            chart.data.labels.push(step);
+            chart.data.datasets[0].data.push(cumulativeSuccess);
+            if (chart.data.labels.length > 30) {
+                chart.data.labels.shift();
+                chart.data.datasets[0].data.shift();
+            }
+            chart.update();
+        }
+
+        function resetUI() {
+            success = 0;
+            fail = 0;
+            currentTotal = 0;
+            successCountSpan.innerText = "0";
+            failCountSpan.innerText = "0";
+            progressBar.style.width = "0%";
+            progressCountSpan.innerText = "0";
+            if (eventSource) {
+                eventSource.close();
+                eventSource = null;
+            }
+            logContainer.innerHTML = '<div class="text-gray-400 text-center">Memulai sesi baru...</div>';
+        }
+
+        function addLog(message, isError = false) {
+            const logDiv = document.createElement('div');
+            logDiv.className = `p-2 rounded ${isError ? 'bg-red-500/20 text-red-300' : 'bg-green-500/20 text-green-300'} border-l-4 ${isError ? 'border-red-500' : 'border-green-500'} mb-1`;
+            logDiv.innerHTML = `<i class="fas ${isError ? 'fa-times-circle' : 'fa-check-circle'} mr-2"></i> ${message}`;
+            logContainer.prepend(logDiv);
+            if (logContainer.children.length > 80) logContainer.removeChild(logContainer.lastChild);
+        }
+
+        startBtn.addEventListener('click', async () => {
+            const chat = chatInput.value.trim();
+            const msgId = parseInt(msgIdInput.value);
+            const emoji = emojiSelect.value;
+            const total = parseInt(totalTargetInput.value);
+
+            if (!chat || isNaN(msgId) || msgId <= 0) {
+                alert("Isi Link Chat dan Message ID dengan benar!");
+                return;
+            }
+            if (total < 1 || total > 2000) {
+                alert("Target reaksi minimal 1, maksimal sementara 2000 (tergantung akun).");
+                return;
+            }
+
+            resetUI();
+            totalTargetDisplay.innerText = total;
+
+            // Mulai event stream
+            try {
+                const response = await fetch(`${BACKEND_URL}/api/start`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ chat_link: chat, message_id: msgId, emoji: emoji, total_target: total })
+                });
+
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+                let buffer = "";
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+                    buffer += decoder.decode(value, { stream: true });
+                    let lines = buffer.split("\n");
+                    buffer = lines.pop();
+                    for (let line of lines) {
+                        if (!line.trim()) continue;
+                        try {
+                            const data = JSON.parse(line);
+                            currentTotal++;
+                            if (data.success) {
+                                success++;
+                                addLog(`✅ Sukses: ${data.account || "akun"} -> reaksi ${emoji}`);
+                            } else {
+                                fail++;
+                                addLog(`❌ Gagal: ${data.account || "akun"} - ${data.error || "unknown"}`, true);
+                            }
+                            // Update UI
+                            progressCountSpan.innerText = currentTotal;
+                            const percent = (currentTotal / total) * 100;
+                            progressBar.style.width = `${percent}%`;
+                            successCountSpan.innerText = success;
+                            failCountSpan.innerText = fail;
+                            updateChart(currentTotal, success);
+                        } catch (e) { console.warn(e); }
+                    }
+                }
+                addLog(`🏁 Selesai! Total sukses: ${success}, gagal: ${fail}`);
+            } catch (err) {
+                addLog(`⚠️ Koneksi backend gagal: ${err.message}`, true);
+            }
+        });
+
+        // Load awal
+        fetchAccounts();
+        initChart();
+        setInterval(fetchAccounts, 15000);
+    </script>
+</body>
+</html>
